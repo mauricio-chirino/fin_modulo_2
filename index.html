@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App - Pronóstico del Tiempo</title>
+    
+    <!-- CSS de Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Iconos de Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- CSS Personalizado -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="#">
+                    <i class="bi bi-cloud-sun me-2"></i>MI App del tiempo
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#" id="homeLink">Inicio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="detailLink" style="display: none;">Detalles</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="aboutLink">Acerca de</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container my-4">
+        <!-- Contenido de Pagina de Inicio -->
+        <section id="homePage">
+            <div class="text-center mb-4">
+                <h1 class="text-white">Pronóstico del Tiempo</h1>
+                <p class="text-white-50">Selecciona una ciudad para ver el pronóstico detallado</p>
+            </div>
+            
+            <div class="row g-4" id="citiesGrid">
+                <!-- Las ciudades se cargaran dinamicamente aqui -->
+            </div>
+        </section>
+
+        <!-- Contenido de Pagina de Detalles -->
+        <section id="detailPage" style="display: none;">
+            <button class="btn btn-outline-light mb-3" id="backBtn">
+                <i class="bi bi-arrow-left me-2"></i>Volver al Inicio
+            </button>
+            
+            <div class="card border-0 shadow-lg">
+                <div class="card-body p-4">
+                    <div class="row align-items-center mb-4">
+                        <div class="col-md-6">
+                            <h2 id="cityName" class="mb-1"></h2>
+                            <p class="text-muted mb-0" id="currentDate"></p>
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <div class="weather-icon text-primary" id="mainWeatherIcon"></div>
+                            <div class="temp-display" id="mainTemp"></div>
+                            <p class="text-muted" id="weatherDescription"></p>
+                        </div>
+                    </div>
+                    
+                    <div class="row text-center mb-4">
+                        <div class="col-4">
+                            <i class="bi bi-droplet text-info fs-3"></i>
+                            <p class="mb-0 fw-bold">Humedad</p>
+                            <p id="humidity" class="text-muted"></p>
+                        </div>
+                        <div class="col-4">
+                            <i class="bi bi-wind text-success fs-3"></i>
+                            <p class="mb-0 fw-bold">Viento</p>
+                            <p id="windSpeed" class="text-muted"></p>
+                        </div>
+                        <div class="col-4">
+                            <i class="bi bi-thermometer-half text-danger fs-3"></i>
+                            <p class="mb-0 fw-bold">Sensación</p>
+                            <p id="feelsLike" class="text-muted"></p>
+                        </div>
+                    </div>
+                    
+                    <h4 class="mb-3">Pronóstico de 7 días</h4>
+                    <div id="weeklyForecast">
+                        <!-- El pronostico semanal se cargara aqui -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contenido de Pagina Acerca de -->
+        <section id="aboutPage" style="display: none;">
+            <div class="card border-0 shadow-lg">
+                <div class="card-body p-4">
+                    <h2 class="mb-4">Acerca de Weather App</h2>
+                    <p>Esta es una aplicación de pronóstico del tiempo desarrollada como MVP para el módulo 2.</p>
+                    
+                    <h4 class="mt-4">Características</h4>
+                    <ul>
+                        <li>Pronóstico actual para múltiples ciudades</li>
+                        <li>Vista detallada con información extendida</li>
+                        <li>Pronóstico semanal de 7 días</li>
+                        <li>Diseño responsivo para móviles y desktop</li>
+                    </ul>
+                    
+                    <h4 class="mt-4">Tecnologías</h4>
+                    <ul>
+                        <li>HTML5 Semántico</li>
+                        <li>Bootstrap 5</li>
+                        <li>JavaScript Vanilla</li>
+                    </ul>
+                    
+                    <div class="mt-4">
+                        <a href="https://github.com" target="_blank" class="btn btn-primary">
+                            <i class="bi bi-github me-2"></i>Ver en GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mt-auto py-3">
+        <div class="container text-center">
+            <p class="text-muted mb-0">© 2024 Weather App - Desarrollado como MVP del Módulo 2</p>
+        </div>
+    </footer>
+
+    <!-- Bundle JS de Bootstrap CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

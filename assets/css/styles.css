@@ -1,0 +1,26 @@
+.weather-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+.weather-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+.weather-icon {
+    font-size: 3rem;
+}
+.temp-display {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+.forecast-day {
+    border-left: 4px solid #0d6efd;
+}
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+.navbar, footer {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+}
